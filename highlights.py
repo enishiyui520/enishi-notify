@@ -11,6 +11,9 @@ if os.name == "nt":  # Windows 本機排程用 pythonw 時，讓所有子程序(
         return _sprun(*a, **k)
     subprocess.run = _run_nw
 from collections import defaultdict
+if os.environ.get("GITHUB_ACTIONS"):
+    # 2027-01-01 業主同意關掉雲端這份：機房抓不到聊天室和字幕，總結變成看標題猜。改由本機 auto_highlights.py 發，缺的自動補。
+    print("cloud recap disabled; local machine posts it"); sys.exit(0)
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 if shutil.which("yt-dlp") is None:   # 自動裝 yt-dlp（不用改 workflow）
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "yt-dlp"], timeout=240)
